@@ -37,16 +37,15 @@ Dependencias: presentación → negocio ← persistencia. El servicio depende de
 | GET | `/libros/{id}` | 200 y el libro |
 | GET | `/libros/{id}` inexistente | 500 (`NoSuchElementException: No existe el libro {id}`) |
 
-## Evidencia de pruebas
+## Pruebas manuales
 
-### 1. `curl -i http://localhost:8080/libros`
-![listar](capturas/01-listar.png)
+Con la aplicación en ejecución, puedes comprobar los endpoints con estos comandos:
 
-### 2. `curl -i http://localhost:8080/libros/1`
-![libro 1](capturas/02-libro-1.png)
+```bash
+curl -i http://localhost:8080/libros
+curl -i http://localhost:8080/libros/1
+curl -i http://localhost:8080/libros/4
+curl -i http://localhost:8080/libros/99
+```
 
-### 3. `curl -i http://localhost:8080/libros/4`
-![libro 4](capturas/03-libro-4.png)
-
-### 4. `curl -i http://localhost:8080/libros/99`
-![libro 99](capturas/04-libro-99-error-500.png)
+El último comando consulta un identificador inexistente y permite comprobar el manejo de ese caso según la implementación actual.
